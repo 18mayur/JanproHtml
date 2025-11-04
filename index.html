@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JanPro</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+    integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+    integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Anta&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #000;
+      overflow-x: hidden;
+    }
+
+    #hero-section {
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+    }
+
+    #hero-section .text-wrapper {
+      width: 50%;
+      margin-left: 6rem;
+      height: 100vh;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+
+    #hero-section .video-wrapper {
+      width: 50%;
+      height: 100%;
+    }
+
+    #hero-section video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #quote-section {
+      padding: 3rem 0;
+    }
+
+    #quote-section h2 {
+      font-size: 4rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ddd;
+    }
+
+    #clip-section {
+      height: 100vh;
+      display: flex;
+    }
+
+    #clip-section .text-wrapper,
+    #clip-section .image-wrapper {
+      width: 50%;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #clip-section .text-wrapper p {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 5rem;
+      color: #fff;
+      font-size: 3rem;
+    }
+
+    #clip-section .text-wrapper p#text-2 {
+      opacity: 0;
+    }
+
+    #clip-section .image-wrapper img {
+      display: block;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      clip-path: circle(130% at 50% -10%);
+    }
+
+    #quote-section-two {
+      padding: 3rem 0;
+    }
+
+    #quote-section-two h2 {
+      font-size: 4rem;
+      font-weight: 700;
+      text-align: center;
+      color: #ddd;
+    }
+
+    #clip-section-two {
+      height: 100vh;
+      display: flex;
+    }
+
+    #clip-section-two .text-wrapper,
+    #clip-section-two .image-wrapper {
+      width: 50%;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #clip-section-two .text-wrapper p {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 5rem;
+      color: #000;
+      font-size: 3rem;
+    }
+
+    #clip-section-two .text-wrapper p#text-second-2,
+    #clip-section-two .text-wrapper p#text-second-3 {
+      opacity: 0;
+    }
+
+    #clip-section-two .image-wrapper img {
+      display: block;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      clip-path: circle(130% at 50% -10%);
+    }
+
+    #service-section {
+      height: 100vh;
+      overflow: hidden;
+      padding-left: 2rem;
+      display: flex;
+      align-items: center;
+    }
+
+    #service-section .card-wrapper {
+      display: flex;
+    }
+
+    #service-section .card {
+      height: 70vh;
+      width: 20vw;
+      background-color: blue;
+      border-radius: 12px;
+      margin-right: 2rem;
+    }
+
+    /* sidebar css  */
+    .hamburger {
+      position: fixed;
+      top: 2.5rem;
+      right: 3rem;
+      width: 35px;
+      height: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .hamburger span {
+      display: block;
+      height: 4px;
+      width: 100%;
+      background: #fff;
+      border-radius: 2px;
+      transition: 0.4s;
+    }
+
+    /* Bubble Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: #0da6873b;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 4rem;
+      align-items: flex-end;
+      gap: 40px;
+      clip-path: circle(0% at 90% 5%);
+      transition: clip-path 0.5s ease-out;
+      z-index: 1000;
+    }
+
+    .sidebar.active {
+      /* clip-path: circle(70% at 90% 20%); */
+      /* clip-path: circle(70% at 110% 10%)  */
+      clip-path: circle(70% at 132% 50%);
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 1.5rem;
+      transition: color 0.3s;
+      font-family: "Antarctica", sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+    }
+
+    .sidebar a:hover {
+      color: #78bf21;
+    }
+
+    /* Hamburger animation */
+    .hamburger.active span:nth-child(1) {
+      color: #78bf21;
+      transform: rotate(43deg) translateY(15px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      color: #78bf21;
+      transform: rotate(315deg) translateY(-14px);
+    }
+  </style> -->
+</head>
+
+<body>
+  <header class="fixed top-0 z-50 bg-transparent pt-[1.25rem] w-full">
+    <div class="mx-[6rem] flex justify-between items-center w-full">
+      <div id="logo">
+        <a href="#">
+          <img src="./assets/janprowhite.svg" alt="logo" width="200px" />
+        </a>
+      </div>
+      <div class="hamburger-div absolute top-[1.4rem] right-8 z-20">
+        <div>
+          <div id="hamburger" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div id="sidebar" class="sidebar">
+            <a href="/">Home</a>
+            <a href="/about">About us</a>
+            <a href="#">Why us</a>
+            <a href="#">Testimonials</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- <section id="hero-section" class="">
+    <div class="text-wrapper !text-white">
+      <div class="flex text-white z-10  flex-col w-full h-full justify-center items-start ">
+        <div class="flex flex-col">
+          <h4 class="text-[#78bf21] font-bold mb-3">GLOBAL STORY</h4>
+          <h2 class="text-[1.75rem] leading-9 font-bold text-[#fff] z-[999] text-left">
+            Across Borders, Varying Cultures,
+            <br />
+            Diverse Shifts — Standardized Workflow.
+          </h2>
+        </div>
+        <div class="flex flex-col">
+          <h1 class="text-[6.5rem] text-[#fff] font-bold">
+            11+
+            <span class="text-[#dbdbdbd1] pl-[0.5rem] !text-[4rem]">
+              Countries
+            </span>
+          </h1>
+          <table class="text-[#e0e3e6]">
+            <tbody>
+              <tr>
+                <td>Canada</td>
+                <td>USA</td>
+                <td>Mexico</td>
+                <td>United Kingdom</td>
+              </tr>
+              <tr>
+                <td>Australia</td>
+                <td>Brazil</td>
+                <td>Nigeria</td>
+                <td>Saudi Arabia</td>
+              </tr>
+              <tr>
+                <td>India</td>
+                <td>Puerto Rico</td>
+                <td>New Zealand</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="video-wrapper">
+      <video src="./assets/white-globe.mp4" autoplay muted playsinline loop></video>
+    </div>
+  </section> -->
+  <section id="hero-section" class="relative tinted-video3">
+    <div class="video-wrapper absolute z-10">
+      <video src="./assets/3d-globe2.mp4" class="tinted-video3" autoplay muted playsinline loop></video>
+    </div>
+    <div class="text-wrapper !text-white">
+      <div class="flex text-white z-10  flex-col w-full h-full justify-center items-start ">
+        <div class="flex flex-col">
+          <h4 class="text-[#78bf21] font-bold mb-3">GLOBAL STORY</h4>
+          <h2 class="text-[1.75rem] leading-9 font-bold text-[#fff] z-[999] text-left">
+            Across Borders, Varying Cultures,
+            <br />
+            Diverse Shifts — Standardized Workflow.
+          </h2>
+        </div>
+        <div class="flex flex-col">
+          <h1 class="text-[6.5rem] text-[#fff] font-bold">
+            11+
+            <span class="text-[#dbdbdbd1]  !text-[4rem]">
+              Countries
+            </span>
+          </h1>
+          <table class="text-[#e0e3e6] table-text">
+            <tbody>
+              <tr>
+                <td>Canada</td>
+                <td>USA</td>
+                <td>Mexico</td>
+                <td>United Kingdom</td>
+              </tr>
+              <tr>
+                <td>Australia</td>
+                <td>Brazil</td>
+                <td>Nigeria</td>
+                <td>Saudi Arabia</td>
+              </tr>
+              <tr>
+                <td>India</td>
+                <td>Puerto Rico</td>
+                <td>New Zealand</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section data-aos="fade-up" data-aos-duration="2000" id="quote-section " class="mb-[7rem] mt-[6rem] text-white">
+    <h2 class="text-center font-bold text-[4rem] leading-[4.5rem]">
+      Connecting the World Through Trust,
+      <br /> Service, and Shared Progress
+    </h2>
+  </section>
+
+  <section id="clip-section">
+    <div class="text-wrapper">
+      <div id="sub-wrapper" class="ml-24">
+        <div id="text-1" class=" text-white">
+          <div class="flex mt-6 flex-col h-[100vh]  justify-center ">
+            <h4 class="text-[#78bf21] text-[1rem] font-bold mb-3">
+              GLOBAL STORY
+            </h4>
+            <h2 class="text-[1.75rem] font-bold leading-[2.25rem] mb-[1rem]">
+              Customers Around the World,
+              <br /> Linked by Reliable Service
+            </h2>
+            <h1 class="text-[10rem] font-extrabold leading-[11rem]">
+              35000+
+            </h1>
+            <span class="text-[#dbdbdbd8] text-[4.35rem] font-bold">
+              Customers
+            </span>
+          </div>
+        </div>
+        <div id="text-2" class=" text-white">
+          <div class="flex mt-6 flex-col h-[100vh]  justify-center ">
+            <h4 class="text-[#78bf21] text-[1rem] font-bold mb-3">
+              GLOBAL STORY
+            </h4>
+            <h2 class="text-[1.75rem] font-bold leading-[2.25rem] mb-[1rem]">
+              Strengthening Our Growth Story
+              <br /> Through Long-Term Relationships
+            </h2>
+            <h1 class="text-[10rem] font-extrabold leading-[11rem]">
+              96%
+            </h1>
+            <span class="text-[#dbdbdbd8] text-[4.35rem] font-bold">
+              Retention Rate
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-aos="fade-left" data-aos-duration="2000" class="image-wrapper">
+      <img src="./assets/image.jpg" id="img-1" alt="" />
+      <img src="./assets/image-2.jpg" id="img-2" alt="" />
+    </div>
+  </section>
+
+  <section data-aos="fade-up" data-aos-duration="2000" id="quote-section-two" class="mb-[7rem] mt-[5rem] text-white">
+    <h2 class="text-center font-bold text-[4rem] leading-[4.5rem]">
+      A Journey Rooted in Growth,
+      <br /> Driven by Purpose
+    </h2>
+  </section>
+
+  <section id="clip-section-two">
+    <div class="text-wrapper">
+      <div id="sub-wrapper-two" class="ml-24">
+        <div id="text-second-1">
+          <div class="flex mt-6 flex-col h-[100vh]  justify-center ">
+            <h4 class="text-[#78bf21] text-[1rem] font-bold mb-3">
+              INDIA STORY
+            </h4>
+            <h2 class="text-[1.75rem] font-bold leading-[2.25rem] mb-[1rem] text-[#003da6]">
+              Over the years, we’ve built an operational
+              <br /> network that connects cities across India
+            </h2>
+            <h1 class="text-[10rem] font-extrabold leading-[11rem] text-[#003da6]">
+              35+
+            </h1>
+            <span class="text-[#a3a3a3] text-[4.35rem] font-bold">
+              Cities
+            </span>
+          </div>
+        </div>
+        <div id="text-second-2">
+          <div class="flex flex-col h-[100vh]  justify-center ">
+            <h4 class="text-[#78bf21] text-[1rem] font-bold mb-3">
+              INDIA STORY
+            </h4>
+            <h2 class="text-[1.75rem] font-bold leading-[2.25rem] mb-[1rem] text-[#003da6]">
+              Behind every operation stands a team
+              <br /> driven by purpose and partners
+            </h2>
+            <h1 class="text-[10rem] font-extrabold leading-[11rem] text-[#003da6]">
+              450+
+            </h1>
+            <span class="text-[#a3a3a3] text-[4.35rem] font-bold">
+              Customers
+            </span>
+          </div>
+        </div>
+        <div id="text-second-3">
+          <div class="flex flex-col h-[100vh]  justify-center ">
+            <h4 class="text-[#78bf21] text-[1rem] font-bold mb-3">
+              INDIA STORY
+            </h4>
+            <h2 class="text-[1.75rem] font-bold leading-[2.25rem] mb-[1rem] text-[#003da6]">
+              Over the years, we’ve built an operational
+              <br /> network that connects cities across India
+            </h2>
+            <h1 class="text-[10rem] font-extrabold leading-[11rem] text-[#003da6]">
+              6500+
+            </h1>
+            <span class="text-[#a3a3a3] text-[4.35rem] font-bold">
+              Janitors
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-aos="fade-left" data-aos-duration="2000" class="image-wrapper">
+      <img src="./assets/image.jpg" id="img-second-1" alt="" />
+      <img src="./assets/image-2.jpg" id="img-second-2" alt="" />
+      <img src="./assets/image-3.jpg" id="img-second-3" alt="" />
+    </div>
+  </section>
+  <section data-aos="fade-up" data-aos-duration="1000" id="quote-section-three"
+    class="mb-[1rem] mt-[5.65rem] text-[#78bf21]">
+    <h2 class="text-center font-bold text-[4rem] leading-[4.5rem]">
+      End-to-End Services That Keep <br />
+      Spaces Clean, Safe, and Efficient
+    </h2>
+  </section>
+  <div id="service-section">
+    <div class="card-wrapper">
+      <div class="card card-1">
+        <div class="card-text">
+          Pest <br />Control</p>
+        </div>
+      </div>
+      <div class="card card-2">
+        <div class="card-text">
+          <p>Repairs &<br />
+            Maintenance</p>
+        </div>
+      </div>
+      <div class="card card-3">
+        <div class="card-text">
+          <p>BMS/HVAC<br /> Operator</p>
+        </div>
+      </div>
+      <div class="card card-4">
+        <div class="card-text">
+          <p>House- <br />keeping</p>
+        </div>
+      </div>
+      <div class="card card-5">
+        <div class="card-text">
+          <p>Office <br />Assitant</p>
+        </div>
+      </div>
+      <div class="card card-6">
+        <div class="card-text">
+          <p>DG/STP <br />Operator</p>
+        </div>
+      </div>
+      <div class="card card-7">
+        <div class="card-text">
+          <p>Pantry/ <br />Office Boys</p>
+        </div>
+      </div>
+      <div class="card card-8">
+        <div class="card-text">
+          <p>Polishing & <br />Shampooing</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    AOS.init({
+      duration: 1000, // animation duration in ms
+      once: false, // whether animation should happen only once
+    });
+  </script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    let clipTL = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#clip-section",
+        start: "top top",
+        end: "bottom top",
+        pin: true,
+        // pinSpacing: false,
+        scrub: 1,
+        // markers: true,
+      },
+    });
+
+    clipTL.to(
+      "#img-2",
+      {
+        clipPath: "circle(0% at 50% -10%)",
+        duration: 1,
+        ease: "none",
+      },
+      0
+    );
+    clipTL.to("#sub-wrapper", { y: "-50%", duration: 1, ease: "none" }, 0);
+    clipTL.to("#text-1", { opacity: 0, duration: 0.5, ease: "none" }, 0);
+    clipTL.to("#text-2", { opacity: 1, duration: 0.5, ease: "none" }, 0.5);
+
+    clipTL.to("#sub-wrapper", { duration: 0.25, ease: "none" });
+
+    let clipTLTwo = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#quote-section-two",
+        start: "top bottom",
+        end: "top 50%",
+        scrub: 1,
+        // markers: true
+      },
+    });
+
+    clipTLTwo.to(
+      "body",
+      {
+        backgroundColor: "#fff",
+        duration: 2,
+        ease: "none",
+      },
+      0
+    );
+    clipTLTwo.to(
+      "#quote-section-two h2",
+      {
+        color: "#003da6",
+        duration: 1,
+        ease: "none",
+      },
+      0
+    );
+
+    // ========================================
+
+    let clipTLThree = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#clip-section-two",
+        start: "top top",
+        end: "bottom top",
+        pin: true,
+        // pinSpacing: false,
+        scrub: 1,
+        // markers: true,
+      },
+    });
+
+    clipTLThree.to(
+      "#img-second-3",
+      {
+        clipPath: "circle(0% at 50% -10%)",
+        duration: 1,
+        ease: "none",
+      },
+      0
+    );
+    clipTLThree.to(
+      "#img-second-2",
+      {
+        clipPath: "circle(0% at 50% -10%)",
+        duration: 1,
+        ease: "none",
+      },
+      1
+    );
+    clipTLThree.to(
+      "#sub-wrapper-two",
+      { y: "-66.66%", duration: 2, ease: "none" },
+      0
+    );
+    clipTLThree.to(
+      "#text-second-1",
+      { opacity: 0, duration: 0.5, ease: "none" },
+      0
+    );
+    clipTLThree.to(
+      "#text-second-2",
+      { opacity: 1, duration: 0.5, ease: "none" },
+      ">"
+    );
+    clipTLThree.to(
+      "#text-second-2",
+      { opacity: 0, duration: 0.5, ease: "none" },
+      ">"
+    );
+    clipTLThree.to(
+      "#text-second-3",
+      { opacity: 1, duration: 0.5, ease: "none" },
+      ">"
+    );
+
+    // ========================================
+
+    const translateValue = -(
+      window.innerWidth * 0.6 +
+      parseFloat(getComputedStyle(document.documentElement).fontSize) * 19
+    );
+
+    gsap.to(".card-wrapper", {
+      translateX: translateValue,
+      scrollTrigger: {
+        trigger: "#service-section",
+        start: "top top",
+        end: "bottom top",
+        pin: true,
+        // pinSpacing: false,
+        scrub: 1,
+        // markers: true,
+      },
+    });
+    const logo = document.querySelector("#logo img");
+    ScrollTrigger.create({
+      trigger: "#quote-section-two",
+      start: "top bottom",
+      onEnter: () => {
+        gsap.to(logo, {
+          opacity: 0,
+          duration: 0.3,
+          onComplete: () => {
+            logo.src = "./assets/janprologo.svg"; // white logo again
+            gsap.to(logo, { opacity: 1, duration: 0.3 });
+          },
+        });
+      },
+      onLeaveBack: () => {
+        gsap.to(logo, {
+          opacity: 0,
+          duration: 0.3,
+          onComplete: () => {
+            logo.src = "./assets/janprowhite.svg"; // switch back to black if scrolling up
+            gsap.to(logo, { opacity: 1, duration: 0.3 });
+          },
+        });
+      },
+    });
+  </script>
+  </header>
+
+  <!-- ✅ Add this at the end of the body -->
+  <script>
+    const hamburger = document.getElementById("hamburger");
+    const sidebar = document.getElementById("sidebar");
+
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      sidebar.classList.toggle("active");
+    });
+  </script>
+</body>
+
+</html>
